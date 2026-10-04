@@ -11,6 +11,28 @@ import matplotlib.pyplot as plt
 #aim
 #hovering at 50 m 
 
+class PID_controller:
+    #store inital values
+    def __init__ (self, kp, ki, kd):
+        self.kp=kp
+        self.ki=ki
+        self.kd=kd
+
+        self.previous_error=0.0
+        self.integral=0.0
+
+    #instructions
+    def compute(self, setpoint, current_value, dt):
+        error= setpoint-current_value
+        self.integral += error*dt
+
+        derivative= (error-previous_error)/dt
+        self.previous_error=error
+
+        output_signal= self.kp*error + self.ki*self.integral + self.kd*derivative
+        return output_signal
+
+
 
 height= 100.00
 velocity= 0.00
@@ -34,8 +56,6 @@ thrusts= []
 
 time= 0.00
 
-thrust= 981
-net_force= -mass*9.81+thrust
 
 while time < 20 :
     times.append(time)
@@ -44,7 +64,10 @@ while time < 20 :
 
     accelerations.append(acceleration)
     thrusts.append(thrust)
-
+    
+    
+    thrust= 981
+    net_force= -mass*9.81+thrust
     acceleration= net_force/mass
    
 
