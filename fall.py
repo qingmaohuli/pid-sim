@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 
+
 #assumptions: 
 #Gravity is constant
 #No air resistance
@@ -8,12 +9,23 @@ import matplotlib.pyplot as plt
 # dt is constant and small enough that acceleration barely changes within a step
 #the ground is flat, and stop the instant upon reaching it
 
+#PID controller
+class PID_controller:
+
+    def __init__(self, kp, ki, kd):
+        
+
+
+
+
+
+#Initial conditions
 height= 100.00
 velocity= 0.00
 gravity= -9.81
 dt= 0.01
 
-# how would you decide what dt is 
+
 
 times= []
 velocities= []

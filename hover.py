@@ -8,10 +8,19 @@ import matplotlib.pyplot as plt
 # dt is constant and small enough that acceleration barely changes within a step
 #the ground is flat, and stop the instant upon reaching it
 
+#aim
+#hovering at 50 m 
+
+
 height= 100.00
 velocity= 0.00
-gravity= -9.81
+acceleration= -9.81
 dt= 0.01
+
+#engine
+mass= 100
+thrust= 0.00
+net_force= -mass*9.81
 
 # how would you decide what dt is 
 
@@ -19,14 +28,27 @@ times= []
 velocities= []
 heights= []
 
+accelerations=[]
+thrusts= []
+
+
 time= 0.00
 
-while height > 0:
+thrust= 981
+net_force= -mass*9.81+thrust
+
+while time < 20 :
     times.append(time)
     heights.append(height)
     velocities.append(velocity)
 
-    velocity = velocity + gravity*dt
+    accelerations.append(acceleration)
+    thrusts.append(thrust)
+
+    acceleration= net_force/mass
+   
+
+    velocity = velocity + acceleration*dt
     height = height + velocity*dt
     time = time + dt
 
