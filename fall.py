@@ -31,7 +31,27 @@ while height > 0:
     time = time + dt
 
    
-print(velocity, height, time)
+print(f"Crashed at a velocity of {velocity} ms^-1 in {time}s ")
+
+
+#Plotting graphs
+#th
+plt.plot(times, heights)
+plt.xlabel("time")
+plt.ylabel("height")
+plt.show()
+
+#tv
+plt.plot(times, velocities)
+plt.xlabel("time")
+plt.ylabel("velocity")
+plt.show()
+
+#hv
+plt.plot(heights, velocities)
+plt.xlabel("height")
+plt.ylabel("velocity")
+plt.show()
 
 
 
