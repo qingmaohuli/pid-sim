@@ -26,13 +26,18 @@ class PID_controller:
         error= setpoint-current_value
         self.integral += error*dt
 
-        derivative= (error-previous_error)/dt
+        derivative= (error-self.previous_error)/dt
         self.previous_error=error
 
         output_signal= self.kp*error + self.ki*self.integral + self.kd*derivative
         return output_signal
 
 
+#Setting target
+target_height= 50.0
+
+#controller
+pid1= PID_controller(kp= 4000,ki=2,kd=10)
 
 height= 100.00
 velocity= 0.00
@@ -44,7 +49,6 @@ mass= 100
 thrust= 0.00
 net_force= -mass*9.81
 
-# how would you decide what dt is 
 
 times= []
 velocities= []
@@ -66,7 +70,9 @@ while time < 20 :
     thrusts.append(thrust)
     
     
-    thrust= 981
+    thrust= pid1.compute(target_height, height, dt)
+    thrust= max(0.0, min(thrust, 2000))
+
     net_force= -mass*9.81+thrust
     acceleration= net_force/mass
    
@@ -75,8 +81,6 @@ while time < 20 :
     height = height + velocity*dt
     time = time + dt
 
-   
-print(f"Crashed at a velocity of {velocity} ms^-1 in {time}s ")
 
 
 #Plotting graphs
@@ -87,16 +91,12 @@ plt.ylabel("height")
 plt.show()
 
 #tv
-plt.plot(times, velocities)
-plt.xlabel("time")
-plt.ylabel("velocity")
-plt.show()
+#plt.plot(times, velocities)
+#plt.xlabel("time")
+#plt.ylabel("velocity")
+#plt.show()
 
-#hv
-plt.plot(heights, velocities)
-plt.xlabel("height")
-plt.ylabel("velocity")
-plt.show()
+
 
 
 
