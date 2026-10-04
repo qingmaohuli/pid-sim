@@ -37,7 +37,7 @@ class PID_controller:
 target_height= 50.0
 
 #controller
-pid1= PID_controller(kp= 4000,ki=2,kd=10)
+pid1= PID_controller(kp=40,ki=0.4,kd=4)
 
 height= 100.00
 velocity= 0.00
@@ -61,7 +61,7 @@ thrusts= []
 time= 0.00
 
 
-while time < 20 :
+while time < 500 :
     times.append(time)
     heights.append(height)
     velocities.append(velocity)
@@ -79,6 +79,7 @@ while time < 20 :
 
     velocity = velocity + acceleration*dt
     height = height + velocity*dt
+    height=max(0.0, min(height,100))
     time = time + dt
 
 
@@ -90,13 +91,8 @@ plt.xlabel("time")
 plt.ylabel("height")
 plt.show()
 
-#tv
-#plt.plot(times, velocities)
-#plt.xlabel("time")
-#plt.ylabel("velocity")
-#plt.show()
-
-
+plt.plot(times, thrusts)
+plt.show()
 
 
 
