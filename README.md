@@ -6,15 +6,22 @@ This project simulates a rocket starting at an initial tilt (e.g., 20 degrees of
 
 ---
 
-🚀 Features
+🚀 **Features**
 
-Attitude Control (Pitch/Angle):** Uses a PID controller to calculate the required engine gimbal angle (`delta`) to keep the rocket upright.
-Altitude Control (Height/Thrust):** Uses a second PID controller paired with a gravity compensation (hover feed-forward) baseline to reach and hold a target altitude.
-Physics Integration:** Simulates real-world dynamics including gravity, mass, rotational inertia, lever arm distance, and 2D kinematics using Euler integration.
-Visualizations:** Generates time-series graphs for rocket angle, altitude, gimbal displacement, and thrust using Matplotlib.
+**Attitude Control (Pitch/Angle):** Uses a PID controller to calculate the required engine gimbal angle (`delta`) to keep the rocket upright.
 
-Assumptions:
-the rocket is a uniform rod
+**Altitude Control (Height/Thrust):** Uses a second PID controller paired with a gravity compensation (hover feed-forward) baseline to reach and hold a target altitude.
+
+**Physics Integration:** Simulates real-world dynamics including gravity, mass, rotational inertia, lever arm distance, and 2D kinematics using Euler integration.
+
+**Visualizations:** Generates time-series graphs for rocket angle, altitude, gimbal displacement, and thrust using Matplotlib.
+
+**Assumptions**:
+
+the rocket is a **uniform rod**
+
 no air resistance (cuz i cant be asked)
+
 gravity is consistent at all altitudes
+
 idk...
