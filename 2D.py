@@ -1,0 +1,113 @@
+#AIM: keep the rocket upright using only the engine's tilt (thrust vector control), then steer it to a target position
+#start the rocket tilted (20) and have it return to upright. Record how long it takes and how far the engine had to tilt
+#fly to a target and hold
+#comes down at a target spot
+
+#rad, kgm^2, m, N
+
+#r= lever arm
+#delta= gimbal angle
+#y= height
+
+import math
+import numpy as np
+
+class PID_controller:
+    #store inital values
+    def __init__ (self, kp, ki, kd):
+        self.kp=kp
+        self.ki=ki
+        self.kd=kd
+
+        self.previous_error=0.0
+        self.integral=0.0
+
+    #instructions
+    def compute(self, setpoint, current_value, dt):
+        error= setpoint-current_value
+        self.integral += error*dt
+
+        derivative= (error-self.previous_error)/dt
+        self.previous_error=error
+
+        output_signal= self.kp*error + self.ki*self.integral + self.kd*derivative
+        return output_signal
+
+
+#Setting target
+target_angle= 0
+
+#controller
+pid1= PID_controller(kp=200,ki=0.4,kd=40)
+
+angle= 0.35
+torque= 0
+dt=0.0
+gravity= -9.81
+
+
+#position + velocity + acceleration
+x=0
+y=100
+
+vx=0
+vy=0
+
+ax= 0
+ay=0
+
+
+#engine
+mass= 100
+inertia= 75
+r= 1.5
+thrust= 0.00
+delta= 0.00
+
+
+
+times= []
+angles= []
+deltas= []
+
+
+angular_accelerations=[]
+
+
+#path plot
+xs=[]
+ys=[]
+
+
+time= 0.00
+
+
+while time < 20 :
+    times.append(time)
+    angles.append(angles)
+   
+    angular_accelerations.append(angular_acceleration)
+
+    deltas.append(delta)
+    
+    delta= pid1.compute(target_angle, angle, dt)
+    delta= max(0.0, min(delta, 0.17))
+
+
+    torque= np.sin(delta)*r*thrust
+    
+    ax= 
+    #height = height + velocity*dt
+    time = time + dt
+
+
+
+#Plotting graphs
+#th
+plt.plot(times, heights)
+plt.xlabel("time")
+plt.ylabel("height")
+plt.show()
+
+plt.plot(times, thrusts)
+plt.show()
