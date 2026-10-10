@@ -92,16 +92,17 @@ time= 0.00
 
 while time < 20 :
     times.append(time)
-    angles.append(angles)
+    angles.append(angle)
 
     deltas.append(delta)
     
     delta= pid1.compute(target_angle, angle, dt)
-    delta= max(0.0, min(delta, 0.17))
+    delta= max(-0.17, min(delta, 0.17))
 
     angular_accelerations.append(angular_acceleration)
     angular_velocities.append(angular_velocity)
-
+    xs.append(x)
+    ys.append(y)
 
 
     #torque= np.sin(delta)*r*thrust
@@ -110,23 +111,25 @@ while time < 20 :
     ay= np.cos(angle+delta)*(thrust/mass) - gravity
     angular_acceleration= (thrust*r*(np.sin(delta)))/inertia
 
-    vx= ax*dt
-    vy= ay*dt
-    angular_velocity= angular_acceleration*dt
+    vx += ax*dt
+    vy += ay*dt
+    angular_velocity += angular_acceleration*dt
 
-    x= vx*dt
-    y= ay*dt
+    x+= vx*dt
+    y+= ay*dt
 
-    angle= angular_velocity*dt
+    angle +=angular_velocity*dt
 
-    time = time + dt
+    time += dt
 
 
 
 #Plotting graphs
-#th
+plt.figure(figsize=(10,5))
 plt.plot(times, angles)
 plt.xlabel("time")
 plt.ylabel("angle")
 plt.show()
 
+plt.plot(times, ys)
+plt.show()
