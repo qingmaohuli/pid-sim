@@ -11,6 +11,7 @@
 
 import math
 import numpy as np
+import matplotlib.pyplot as plt
 
 class PID_controller:
     #store inital values
@@ -42,9 +43,12 @@ pid1= PID_controller(kp=200,ki=0.4,kd=40)
 
 angle= 0.35
 torque= 0
-dt=0.0
+dt=0.01
 gravity= -9.81
 
+
+angular_acceleration=0.00
+angular_velocity= 0.00
 
 #position + velocity + acceleration
 x=0
@@ -61,9 +65,12 @@ ay=0
 mass= 100
 inertia= 75
 r= 1.5
-thrust= 0.00
+thrust= 981
 delta= 0.00
 
+#
+tx= 0
+ty=981
 
 
 times= []
@@ -72,6 +79,7 @@ deltas= []
 
 
 angular_accelerations=[]
+angular_velocities=[]
 
 
 #path plot
@@ -85,29 +93,40 @@ time= 0.00
 while time < 20 :
     times.append(time)
     angles.append(angles)
-   
-    angular_accelerations.append(angular_acceleration)
 
     deltas.append(delta)
     
     delta= pid1.compute(target_angle, angle, dt)
     delta= max(0.0, min(delta, 0.17))
 
+    angular_accelerations.append(angular_acceleration)
+    angular_velocities.append(angular_velocity)
 
-    torque= np.sin(delta)*r*thrust
+
+
+    #torque= np.sin(delta)*r*thrust
     
-    ax= 
-    #height = height + velocity*dt
+    ax= np.sin(angle+delta)*(thrust/mass)
+    ay= np.cos(angle+delta)*(thrust/mass) - gravity
+    angular_acceleration= (thrust*r*(np.sin(delta)))/inertia
+
+    vx= ax*dt
+    vy= ay*dt
+    angular_velocity= angular_acceleration*dt
+
+    x= vx*dt
+    y= ay*dt
+
+    angle= angular_velocity*dt
+
     time = time + dt
 
 
 
 #Plotting graphs
 #th
-plt.plot(times, heights)
+plt.plot(times, angles)
 plt.xlabel("time")
-plt.ylabel("height")
+plt.ylabel("angle")
 plt.show()
 
-plt.plot(times, thrusts)
-plt.show()
