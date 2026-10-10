@@ -2,12 +2,19 @@
 #start the rocket tilted (20) and have it return to upright. Record how long it takes and how far the engine had to tilt
 #fly to a target and hold
 #comes down at a target spot
+#矫正角度同时下落到设定高度且悬浮在此设定高度
 
 #rad, kgm^2, m, N
+
+
+#ATTITUDE CONTROLLER
+
 
 #r= lever arm
 #delta= gimbal angle
 #y= height
+
+
 
 import math
 import numpy as np
@@ -36,21 +43,26 @@ class PID_controller:
 
 
 #Setting target
-target_angle= 0
+target_angle= 0.0
+target_height=50.0
 
-#controller
-pid1= PID_controller(kp=200,ki=0.4,kd=40)
+#controllers
+pid1= PID_controller(kp=1.2,ki=0.4,kd=0.4)
+pid2= PID_controller(kp=20,ki=0.4,kd=40)
 
-angle= 0.35
-torque= 0
+#Rocket + environment specs
+mass= 100
+inertia= 75
+r= 1.5
+gravity=9.81
 dt=0.01
-gravity= -9.81
 
 
+#Initial States
+angle= 0.35
 angular_acceleration=0.00
 angular_velocity= 0.00
 
-#position + velocity + acceleration
 x=0
 y=100
 
@@ -60,26 +72,18 @@ vy=0
 ax= 0
 ay=0
 
-
-#engine
-mass= 100
-inertia= 75
-r= 1.5
-thrust= 981
-delta= 0.00
-
-#
-tx= 0
-ty=981
+delta=0.00
+thrust=981
 
 
+
+#data log
 times= []
 angles= []
 deltas= []
+heights= []
+thrusts= []
 
-
-angular_accelerations=[]
-angular_velocities=[]
 
 
 #path plot
@@ -93,20 +97,23 @@ time= 0.00
 while time < 20 :
     times.append(time)
     angles.append(angle)
-
     deltas.append(delta)
-    
-    delta= pid1.compute(target_angle, angle, dt)
-    delta= max(-0.17, min(delta, 0.17))
-
-    angular_accelerations.append(angular_acceleration)
-    angular_velocities.append(angular_velocity)
+    heights.append(y)
+    thrusts.append(thrust)
     xs.append(x)
     ys.append(y)
-
-
-    #torque= np.sin(delta)*r*thrust
     
+
+    # 1. Attitude control
+    delta= pid1.compute(target_angle, angle, dt)
+    delta= min(-0.17, max(delta, 0.17))
+
+    # 2. Altitude control
+    thrust_correction= pid2.compute(target_height, y, dt)
+    thrust= 981+ thrust_correction
+    thrust = min(0.00, max(thrust, 2000))
+
+    # 3. Calculations
     ax= np.sin(angle+delta)*(thrust/mass)
     ay= np.cos(angle+delta)*(thrust/mass) - gravity
     angular_acceleration= (thrust*r*(np.sin(delta)))/inertia
@@ -116,7 +123,7 @@ while time < 20 :
     angular_velocity += angular_acceleration*dt
 
     x+= vx*dt
-    y+= ay*dt
+    y+= vy*dt
 
     angle +=angular_velocity*dt
 
@@ -133,3 +140,8 @@ plt.show()
 
 plt.plot(times, ys)
 plt.show()
+
+plt.plot(times, deltas)
+plt.show()
+
+
