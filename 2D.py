@@ -47,7 +47,7 @@ target_angle= 0.0
 target_height=50.0
 
 #controllers
-pid1= PID_controller(kp=1.2,ki=0.4,kd=0.4)
+pid1= PID_controller(kp=1.2,ki=0.45,kd=0.4)
 pid2= PID_controller(kp=20,ki=0.4,kd=40)
 
 #Rocket + environment specs
@@ -88,7 +88,7 @@ thrusts= []
 
 #path plot
 xs=[]
-ys=[]
+
 
 
 time= 0.00
@@ -101,17 +101,17 @@ while time < 20 :
     heights.append(y)
     thrusts.append(thrust)
     xs.append(x)
-    ys.append(y)
+   
     
 
     # 1. Attitude control
     delta= pid1.compute(target_angle, angle, dt)
-    delta= min(-0.17, max(delta, 0.17))
+    delta= max(-0.17, min(delta, 0.17))
 
     # 2. Altitude control
     thrust_correction= pid2.compute(target_height, y, dt)
     thrust= 981+ thrust_correction
-    thrust = min(0.00, max(thrust, 2000))
+    thrust = max(0.00, min(thrust, 2000))
 
     # 3. Calculations
     ax= np.sin(angle+delta)*(thrust/mass)
@@ -138,7 +138,7 @@ plt.xlabel("time")
 plt.ylabel("angle")
 plt.show()
 
-plt.plot(times, ys)
+plt.plot(times, heights)
 plt.show()
 
 plt.plot(times, deltas)
