@@ -47,7 +47,7 @@ target_angle= 0.0
 target_height=50.0
 
 #controllers
-pid1= PID_controller(kp=1.2,ki=0.45,kd=0.4)
+pid1= PID_controller(kp=0.2,ki=0.04,kd=0.08)
 pid2= PID_controller(kp=20,ki=0.4,kd=40)
 
 #Rocket + environment specs
@@ -94,7 +94,7 @@ xs=[]
 time= 0.00
 
 
-while time < 20 :
+while time < 30 :
     times.append(time)
     angles.append(angle)
     deltas.append(delta)
@@ -145,3 +145,11 @@ plt.plot(times, deltas)
 plt.show()
 
 
+import pandas as pd
+attitude_data= {'Time':times, 'delta': deltas, 'angle': angles}
+df1= pd.DataFrame(attitude_data)
+df1.to_csv("Attitude results.csv")
+
+altitude_data= {'Time':times, 'thrust': thrusts, 'height': heights}
+df2= pd.DataFrame(altitude_data)
+df2.to_csv("Altitude results.csv")
