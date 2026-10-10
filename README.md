@@ -16,6 +16,8 @@ This project simulates a rocket starting at an initial tilt (e.g., 20 degrees of
 
 **Visualizations:** Generates time-series graphs for rocket angle, altitude, gimbal displacement, and thrust using Matplotlib.
 
+---
+
 **Assumptions**:
 
 the rocket is a **uniform rod**
